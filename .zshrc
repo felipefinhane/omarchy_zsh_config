@@ -1,10 +1,10 @@
-source ~/.config/zsh/shell
-source ~/.config/zsh/init
-source ~/.config/zsh/envs
-source ~/.config/zsh/aliases
-source ~/.config/zsh/prompt
-source ~/.config/zsh/inputrc
-[[ -r ~/.config/zsh/secrets ]] && source ~/.config/zsh/secrets
+source ~/bin/zsh/shell
+source ~/bin/zsh/init
+source ~/bin/zsh/envs
+source ~/bin/zsh/aliases
+source ~/bin/zsh/prompt
+source ~/bin/zsh/inputrc
+[[ -r ~/bin/zsh/secrets ]] && source ~/bin/zsh/secrets
 
 # source from Omarchy
 source ~/.local/share/omarchy/default/bash/aliases
@@ -12,4 +12,37 @@ source ~/.local/share/omarchy/default/bash/functions
 source ~/.local/share/omarchy/default/bash/envs
 
 fastfetch
-source ~/.config/zsh/mounts
+# source ~/.config/zsh/mounts
+
+source ~/bin/aliases
+export PATH="$PATH:$HOME/bin/"
+
+# Garante que o Bash tenha hashing de comandos ligado
+set -o hashall 2>/dev/null || true # equivalente a "set -h"
+
+# Para nvm instalado via AUR (yay)
+if [ -f /usr/share/nvm/init-nvm.sh ]; then
+  . /usr/share/nvm/init-nvm.sh
+elif [ -f /usr/share/nvm/nvm.sh ]; then
+  . /usr/share/nvm/nvm.sh
+fi
+
+# End vai para o final da linha
+bindkey "^[[F" end-of-line
+bindkey "^[OF" end-of-line
+
+# Home vai para o início da linha (se precisar também)
+bindkey "^[[H" beginning-of-line
+bindkey "^[OH" beginning-of-line
+
+## [Completion]
+## Completion scripts setup. Remove the following line to uninstall
+[[ -f /home/finhane/.config/.dart-cli-completion/zsh-config.zsh ]] && . /home/finhane/.config/.dart-cli-completion/zsh-config.zsh || true
+## [/Completion]
+
+export PATH="$PATH:/home/finhane/src/boot.dev/worldbanc/private/bin"
+
+# Generated for envman. Do not edit.
+[ -s "$HOME/.config/envman/load.sh" ] && source "$HOME/.config/envman/load.sh"
+
+. "$HOME/.local/share/../bin/env"
