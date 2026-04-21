@@ -12,3 +12,12 @@ git config --global alias.c 'commit -m'
 git config --global alias.s 'status'
 git config --global alias.co 'checkout'
 git config --global alias.b 'branch'
+
+alias claudey='claude --dangerously-skip-permissions'
+
+alias please="sudo"
+alias cb="xclip -i -sel clip -rmlastnl"
+alias cpp="xclip -o -sel clip"
+alias kh="kubeawsVault -n homologation"
+alias kp="kubeawsVault -n production"
+alias kaws="kubeawsVault"

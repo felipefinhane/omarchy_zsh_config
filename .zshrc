@@ -4,7 +4,14 @@ source ~/bin/zsh/envs
 source ~/bin/zsh/aliases
 source ~/bin/zsh/prompt
 source ~/bin/zsh/inputrc
-[[ -r ~/bin/zsh/secrets ]] && source ~/bin/zsh/secrets
+
+if [[ -r ~/bin/zsh/secrets.gpg ]]; then
+  decrypted_secret="$(gpg --quiet --decrypt ~/bin/zsh/secrets.gpg 2>/dev/null)"
+  if [[ -n "$decrypted_secret" ]]; then
+    source /dev/stdin <<< "$decrypted_secret"
+  fi
+  unset decrypted_secret
+fi
 
 # source from Omarchy
 source ~/.local/share/omarchy/default/bash/aliases
@@ -14,7 +21,6 @@ source ~/.local/share/omarchy/default/bash/envs
 fastfetch
 # source ~/.config/zsh/mounts
 
-source ~/bin/aliases
 export PATH="$PATH:$HOME/bin/"
 
 # Garante que o Bash tenha hashing de comandos ligado
