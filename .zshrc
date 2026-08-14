@@ -22,6 +22,11 @@ fastfetch
 # source ~/.config/zsh/mounts
 
 export PATH="$PATH:$HOME/bin/"
+export PATH="$PATH:$HOME/bin/aws"
+export PATH="$PATH:$HOME/bin/db"
+export PATH="$PATH:$HOME/bin/finance"
+export PATH="$PATH:$HOME/bin/dev"
+export PATH="$PATH:$HOME/bin/system"
 
 # Garante que o Bash tenha hashing de comandos ligado
 set -o hashall 2>/dev/null || true # equivalente a "set -h"
