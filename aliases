@@ -16,8 +16,8 @@ git config --global alias.b 'branch'
 alias claudey='claude --dangerously-skip-permissions'
 
 alias please="sudo"
-alias cb="xclip -i -sel clip -rmlastnl"
-alias cpp="xclip -o -sel clip"
+alias cb="wl-copy -n"
+alias cpp="wl-paste -n"
 alias kh="kubeawsVault -n homologation"
 alias kp="kubeawsVault -n production"
 alias kaws="kubeawsVault"
