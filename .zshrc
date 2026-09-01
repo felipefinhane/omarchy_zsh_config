@@ -46,6 +46,9 @@ bindkey "^[OF" end-of-line
 bindkey "^[[H" beginning-of-line
 bindkey "^[OH" beginning-of-line
 
+# Delete apaga o caractere à frente (em vez de inserir "~")
+bindkey "^[[3~" delete-char
+
 ## [Completion]
 ## Completion scripts setup. Remove the following line to uninstall
 [[ -f /home/finhane/.config/.dart-cli-completion/zsh-config.zsh ]] && . /home/finhane/.config/.dart-cli-completion/zsh-config.zsh || true
